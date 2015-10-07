@@ -2,4 +2,4 @@
 
 Simply drag the link below into your browser toolbar, and you'll be able to click it when viewing any clay page to edit that page!
 
-[EDIT]()
+<a href="javascript:location.href=location.href+'?edit=true';">EDIT</a>
