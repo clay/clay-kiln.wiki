@@ -409,10 +409,12 @@ fieldName:
 
 # Writing Behaviors
 
-When a form is created (by clicking an element with `data-editable`, or by clicking into component settings), fields are added and each field's behavior is called in the order they're defined. The function signature for an individual behavior has two arguments, `result` and `args`.
+When a form is created (by clicking an element with `data-editable`, or by clicking into component settings), fields are added and each field's behavior is called in the order they're defined. The function signature for an individual behavior has two arguments, `result` and `args`. The code below shows how to define and register a behavior:
 
 ```js
-module.exports = function (result, args) {
+const register = window.kiln.services['register-behavior'];
+
+const sampleBehavior = (result, args) => {
   /*
    * behaviors have a lot of flexibility!
    * They can append elements to the field,
@@ -425,6 +427,8 @@ module.exports = function (result, args) {
   return result; // pass it on
 };
 ```
+// pass the name of the behavior (to be used in schema.yaml files) and the behavior:
+register('sample-behavior', sampleBehavior);
 
 ## Result
 
@@ -439,7 +443,7 @@ The `result` argument contains the field's name, element, data bindings, formatt
 Behaviors should return the first argument passed in (the `result` object), but may return a promise that resolves to that object. This is useful if your behavior needs to make api calls or do other async things.
 
 ```js
-module.exports = function (result, args) {
+const sampleBehavior = (result, args) => {
   return fetch(args.url)
     .then(function (res)) {
       result.el = res;
@@ -461,7 +465,7 @@ placeholder: http://domain.com
 These arguments will be passed through to your behavior.
 
 ```js
-module.exports = function (result, args) {
+const sampleBehavior = (result, args) => {
   console.log(args.type) // => 'url'
   console.log(args.placeholder) // => 'http://domain.com'
   return result;
@@ -470,7 +474,7 @@ module.exports = function (result, args) {
 
 ### Best Practices for Behavior Args
 
-It's best practice to write a JSDoc comment at the top of your `module.exports` function describing the arguments it accepts. This acts as a sort of API documentation for developers writing schemae against this behavior.
+It's best practice to write a JSDoc comment at the top of your behavior function describing the arguments it accepts. This acts as a sort of API documentation for developers writing schemae against this behavior.
 
 ```js
 /**
@@ -481,7 +485,7 @@ It's best practice to write a JSDoc comment at the top of your `module.exports` 
  * @param {type} [args.bar]  if your argument is optional
  * @returns {object}
  */
-module.exports = function (result, args) {
+const sampleBehavior = function (result, args) {
   // do stuff with those args
   return result;
 };
