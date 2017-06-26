@@ -75,11 +75,11 @@ articleBody:
   _componentList:
     include:
       - paragraph
-      - image
+      - mediaplay-image
     fuzzy: true # to allow one-off infographics, etc
 ```
 
-![](http://up.keats.me/1F3t422d0J2D/Screen%20Shot%202017-06-26%20at%204.41.30%20PM.png)
+![](http://up.keats.me/363J3y1G0S2C/Screen%20Shot%202017-06-26%20at%204.48.16%20PM.png)
 
 ## Page Areas
 
