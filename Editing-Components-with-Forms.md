@@ -23,7 +23,7 @@ To add behaviors to a field, list them in the order they should display in the U
 title:
   _has:
     - label
-    - required
+    - required # add 'Required' after the label
     -
       fn: description
       value: A concise description of this field
@@ -46,7 +46,7 @@ hasOneBehaviorWithNoArguments:
 hasOneBehaviorWithArguments:
   _has:
     fn: text # fn points to the behavior, e.g. behaviors/text.js
-    required: true
+    required: true # native html form validation
 
 # if you have multiple behaviors, use an array
 hasMultipleBehaviors:
@@ -85,28 +85,110 @@ The `label` behavior (and any other place where the field name would display) wi
 
 There are three ways Kiln displays forms, governed by the `_display` property: `inline`, `overlay`, and `settings`. Besides allowing different functionality, certain displays are better for editing certain types of content.
 
-![](http://up.keats.me/251C233B0e0c/Screen%20Shot%202017-06-26%20at%202.12.35%20PM.png)
-
 **Inline** means that the form will replace the content inline. It is best when there's a 1:1 match between how your content looks and how it's edited. Some examples:
 
 * clicking into a paragraph should display a `wysiwyg` text editor inline
 * clicking into a header should allow you to edit that header (a single `text` field) in place
 * clicking on an image should allow you to change that image
 
-![](http://up.keats.me/2v233G311M1L/Screen%20Shot%202017-06-26%20at%202.13.05%20PM.png)
+```yaml
+text:
+  _display: inline
+  _has:
+    fn: wysiwyg
+    type: multi-component
+    styled: false
+    buttons:
+      - bold
+      - italic
+      - strike
+      - link
+      -
+        phrase:
+          class: clay-annotated
+          button: A¹
+```
+
+![](http://up.keats.me/251C233B0e0c/Screen%20Shot%202017-06-26%20at%202.12.35%20PM.png)
+
+---
 
 **Overlay** is the default way forms display, and means they'll open up in an overlay pane when clicked. It's best when there's a 1:many match between how your content looks and how it's edited. Some examples:
 
 * an article headline displays a single line of text, but when editing you want to specify long, short, social, and seo headlines
 * links look like a single line of text, but when editing need a url and title
 
-![](http://up.keats.me/0h3h0I2a0Y3E/Screen%20Shot%202017-06-26%20at%202.13.32%20PM.png)
+```yaml
+date:
+  _label: Published Date
+  _has:
+    - label
+    -
+      fn: description
+      value: The date and time an article was <b>first</b> published.
+    -
+      fn: text
+      type: datetime-local
+```
+
+![](http://up.keats.me/2v233G311M1L/Screen%20Shot%202017-06-26%20at%202.13.05%20PM.png)
+
+---
 
 **Settings** is a special kind of overlay form that's best when there's a many:many match between how your content looks and how it's edited. Some examples:
 
 * a social share component allows you to enable or disable a large number of social media services
 * an article has metadata that's never displayed, but is used to generate feeds and gets sent to analytics
 * a feed component specifies the exact elasticsearch query it uses to populate items
+
+```yaml
+enabled:
+  _label: Enabled Services
+  _display: settings
+  _has:
+    - label
+    -
+      fn: description
+      value: Choose which services are displayed.
+    -
+      fn: checkbox-group
+      options:
+        -
+          name: Facebook
+          value: facebook
+        -
+          name: Twitter
+          value: twitter
+        -
+          name: LinkedIn
+          value: linkedin
+        -
+          name: Google Plus
+          value: gplus
+        -
+          name: Pinterest
+          value: pinterest
+        -
+          name: Tumblr
+          value: tumblr
+        -
+          name: Email
+          value: email
+        -
+          name: Print
+          value: print
+twitterHandle:
+  _label: Twitter Handle
+  _display: settings
+  _has:
+    - label
+    -
+      fn: description
+      value: Twitter handle to include in tweet use when sharing
+    - text
+```
+
+![](http://up.keats.me/2438070t0H2h/Screen%20Shot%202017-06-26%20at%204.14.47%20PM.png)
 
 ### Settings vs Overlay
 
