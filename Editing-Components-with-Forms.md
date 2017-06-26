@@ -1,5 +1,3 @@
-# Editing Components with Forms
-
 The main way people interact with components is through forms. These allow you to edit single fields, groups of fields, and component settings in a consistent and manageable way. The simplest possible form is a single field in the schema:
 
 ```yaml
@@ -93,16 +91,22 @@ There are three ways Kiln displays forms, governed by the `_display` property: `
 * clicking into a header should allow you to edit that header (a single `text` field) in place
 * clicking on an image should allow you to change that image
 
+![](http://up.keats.me/251C233B0e0c/Screen%20Shot%202017-06-26%20at%202.12.35%20PM.png)
+
 **Overlay** is the default way forms display, and means they'll open up in an overlay pane when clicked. It's best when there's a 1:many match between how your content looks and how it's edited. Some examples:
 
 * an article headline displays a single line of text, but when editing you want to specify long, short, social, and seo headlines
 * links look like a single line of text, but when editing need a url and title
+
+![](http://up.keats.me/2v233G311M1L/Screen%20Shot%202017-06-26%20at%202.13.05%20PM.png)
 
 **Settings** is a special kind of overlay form that's best when there's a many:many match between how your content looks and how it's edited. Some examples:
 
 * a social share component allows you to enable or disable a large number of social media services
 * an article has metadata that's never displayed, but is used to generate feeds and gets sent to analytics
 * a feed component specifies the exact elasticsearch query it uses to populate items
+
+![](http://up.keats.me/0h3h0I2a0Y3E/Screen%20Shot%202017-06-26%20at%202.13.32%20PM.png)
 
 ### Settings
 
@@ -111,3 +115,22 @@ While settings forms look similar to overlay forms, they don't correspond to a `
 ![](http://up.keats.me/0k083K3E3V1y/Screen%20Shot%202017-06-26%20at%202.08.42%20PM.png)
 
 ### Tabbed Form Sections
+
+Overlay and settings forms may also use _tabbed sections_. Specify them in the fields property of your group by wrapping the section name in parenthesis (similar to how you specify site-specific components in a component list)
+
+```yaml
+_groups:
+  settings:
+    fields:
+      - alt
+      - imageLink
+      - creditOverride
+      - slideshowJSONPath (Slideshow)
+      - slideshowButtonText (Slideshow)
+      - slideshowType (Slideshow)
+      - sass (Custom Styles)
+```
+
+If you specify sections for some fields but leave the other fields blank, they'll be added to a "General" section. Fields and sections will appear in the form in the order they've been listed.
+
+![](http://up.keats.me/2T052M1f413O/Screen%20Shot%202017-06-26%20at%202.16.03%20PM.png)
