@@ -21,7 +21,7 @@ Components in editable lists will get buttons in their selectors to remove them 
 
 They'll also get drag drop functionality to reorder them.
 
-http://up.keats.me/1s444613273P/Screen%20Shot%202017-06-26%20at%204.31.55%20PM.png
+![](http://up.keats.me/1s444613273P/Screen%20Shot%202017-06-26%20at%204.31.55%20PM.png)
 
 Component lists allow a `_placeholder` property, which will display if the list is empty.
 
