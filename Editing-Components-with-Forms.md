@@ -85,3 +85,29 @@ The `label` behavior (and any other place where the field name would display) wi
 
 ## Display
 
+There are three ways Kiln displays forms, governed by the `_display` property: `inline`, `overlay`, and `settings`. Besides allowing different functionality, certain displays are better for editing certain types of content.
+
+**Inline** means that the form will replace the content inline. It is best when there's a 1:1 match between how your content looks and how it's edited. Some examples:
+
+* clicking into a paragraph should display a `wysiwyg` text editor inline
+* clicking into a header should allow you to edit that header (a single `text` field) in place
+* clicking on an image should allow you to change that image
+
+**Overlay** is the default way forms display, and means they'll open up in an overlay pane when clicked. It's best when there's a 1:many match between how your content looks and how it's edited. Some examples:
+
+* an article headline displays a single line of text, but when editing you want to specify long, short, social, and seo headlines
+* links look like a single line of text, but when editing need a url and title
+
+**Settings** is a special kind of overlay form that's best when there's a many:many match between how your content looks and how it's edited. Some examples:
+
+* a social share component allows you to enable or disable a large number of social media services
+* an article has metadata that's never displayed, but is used to generate feeds and gets sent to analytics
+* a feed component specifies the exact elasticsearch query it uses to populate items
+
+### Settings
+
+While settings forms look similar to overlay forms, they don't correspond to a `data-editable` attribute that people can click. Instead, added a settings form will show a gear icon in the component selector, allowing the end user to access it.
+
+![](http://up.keats.me/0k083K3E3V1y/Screen%20Shot%202017-06-26%20at%202.08.42%20PM.png)
+
+### Tabbed Form Sections
