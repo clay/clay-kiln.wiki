@@ -320,7 +320,7 @@ _groups:
       ifEmpty: title
 ```
 
-Placeholders in groups may check two different fields with a logical operator. This is handy for components with editable links, as you'll usually want to display a placeholder when _either_ the url _or_ the link text are empty. Operators are case-insensitive, and you can use `AND`, `OR`, or `XOR`.
+Placeholders in groups may check multiple fields with a logical operator. This is handy for components with editable links, as you'll usually want to display a placeholder when _either_ the url _or_ the link text are empty. Operators are case-insensitive, and you can use `AND`, `OR`, or `XOR`.
 
 ```yaml
 _groups:
@@ -334,6 +334,8 @@ _groups:
       text: Link
       ifEmpty: title OR url
 ```
+
+Please note that when comparing _more than two fields_, you cannot use XOR (as it's logically impossible to XOR more than two boolean values). You must also use the _same_ comparator between each field, rather than mixing and matching them.
 
 ### Settings Group
 
