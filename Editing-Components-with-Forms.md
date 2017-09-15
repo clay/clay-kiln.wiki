@@ -305,6 +305,8 @@ _groups:
 
 When opening a form for a group, the `_display` and `_placeholder` properties of the individual fields are ignored. This means that you don't have to specify those properties in your fields if they're only used in groups.
 
+### Group Placeholders
+
 If you add a `_placeholder` to a group, you _must_ either make it permanent (with `permanent: true`) _or_ specify what fields it should check (with `ifEmpty: fieldName`). It will display the placeholder when that field is empty.
 
 ```yaml
