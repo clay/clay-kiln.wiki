@@ -14,6 +14,10 @@ _description: |
   * non-obvious interactions with other components
 ```
 
+Descriptions will appear in Kiln when users click/tap the `info` icon in components' mini-selector.
+
+![Information Pane](http://up.keats.me/2K0R1i232m1d/Screen%20Shot%202017-09-18%20at%202.24.36%20PM.png)
+
 ### Developer Description
 
 If the component has information that's useful for developers, but not end users, add a root-level `_devDescription`. It works the same as `_description`, but will not display in Kiln (only in component README files).
@@ -28,6 +32,8 @@ _description: |
   * intentions of the author and situations that are explicitly unsupported
   * developer-focused information on certain fields that's not appropriate for user-facing field descriptions
 ```
+
+![README.md](http://up.keats.me/2J2W460t0m0Q/Screen%20Shot%202017-09-18%20at%202.23.11%20PM.png)
 
 ## Versioning
 
